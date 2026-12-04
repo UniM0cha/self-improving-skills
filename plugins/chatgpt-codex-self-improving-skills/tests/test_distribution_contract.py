@@ -28,8 +28,12 @@ def test_modern_marketplace_points_to_the_codex_plugin():
         if plugin["name"] == PLUGIN_NAME
     ]
 
-    assert marketplace["name"] == "samton-plugins"
-    assert marketplace["interface"]["displayName"] == "Samton Plugins"
+    # This mirror publishes under its own marketplace identity, not the
+    # upstream samton-plugins one: README installs the plugin as
+    # `chatgpt-codex-self-improving-skills@self-improving-skills`, so the
+    # branding that arrives with an upstream sync must not be adopted here.
+    assert marketplace["name"] == "self-improving-skills"
+    assert marketplace["interface"]["displayName"] == "Self-Improving Skills"
     assert len(matches) == 1
 
     entry = matches[0]
